@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طفو — مختبر الكثافة والطفو | Eng Amer Karim · AK125</title>
+<meta name="description" content="طفو: اختار مادة وحجمها والسائل، وشوف هي هتعوم ولا تغرق، وقد إيه منها هيبقى تحت السطح — بأرقام حقيقية للكثافة وقوة الطفو.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#eaf4f7; --dim:#9db4bd; --water:#3fa9c9; --deep:#123a4a;
+    --amber:#f2c14e; --good:#6fe0a8; --bad:#f08a8a;
+    --bg:#061318; --bg2:#0a1f28; --line:rgba(63,169,201,.24);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 80% -8%, rgba(63,169,201,.16), transparent 62%),
+      radial-gradient(700px 420px at 6% 106%, rgba(242,193,78,.08), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%, var(--bg2) 62%, #041016 100%);
+    color:var(--ink); min-height:100vh;
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--water); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px clamp(14px,4vw,42px);
+    border-bottom:1px solid var(--line); background:rgba(4,16,22,.82); backdrop-filter:blur(9px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:15px}
+  .brand .seal{
+    width:30px;height:30px;border-radius:8px; display:grid; place-items:center;
+    background:linear-gradient(145deg,#5cc7e6,#1d7d95); color:#04161b; font-weight:800; font-size:12px;
+  }
+  nav.top{display:flex; gap:4px; flex-wrap:wrap}
+  nav.top a{font-size:13px; color:var(--dim); padding:6px 10px; border-radius:8px}
+  nav.top a:hover{color:var(--ink); background:rgba(63,169,201,.12); text-decoration:none}
+
+  .scene-wrap{padding:clamp(10px,2vw,18px) clamp(10px,3vw,30px) 0}
+  #scene{width:100%; height:clamp(170px,26vw,250px); display:block; border-radius:14px; border:1px solid var(--line); background:#04121a}
+  .scene-cap{display:flex; justify-content:space-between; gap:12px; padding:8px 4px 0; font-size:12.5px; color:var(--dim)}
+
+  main{max-width:1080px; margin:0 auto; padding:0 clamp(12px,3vw,24px) 60px}
+  .hero{padding:clamp(18px,4vw,34px) 0 4px; text-align:center}
+  h1{font-size:clamp(30px,5.8vw,52px); margin:0 0 10px; font-weight:800;
+     background:linear-gradient(180deg,#f0fbff,#3fa9c9 78%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p{margin:0 auto; max-width:640px; color:var(--dim); font-size:clamp(14px,2.1vw,16.5px); line-height:1.95}
+
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; align-items:start}
+  @media (max-width:860px){ .cols{grid-template-columns:1fr} }
+
+  .panel{padding:clamp(14px,2.6vw,20px); border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.035)}
+  .panel h2{font-size:13.5px; margin:0 0 10px; color:var(--water); letter-spacing:.3px}
+  .row{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{cursor:pointer; font-family:inherit; font-size:14px; padding:8px 14px; border-radius:999px;
+        border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink)}
+  .chip:hover{background:rgba(63,169,201,.12)}
+  .chip[aria-pressed="true"]{background:linear-gradient(180deg,#5cc7e6,#2c90ab); color:#04161b; border-color:#1d7d95; font-weight:700}
+  .lbl{font-size:12px; color:var(--dim); margin:12px 0 4px}
+  input[type=range]{width:100%; accent-color:#3fa9c9}
+  .val{font-family:ui-monospace,monospace; color:var(--amber); font-size:13px}
+
+  .stage{border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.03)}
+  #tank{width:100%; height:auto; display:block; border-radius:10px; background:#061a22}
+  .verdict{margin-top:12px; font-size:clamp(16px,2.4vw,19px); font-weight:800}
+  .verdict.float{color:var(--good)}
+  .verdict.sink{color:var(--bad)}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin-top:12px}
+  .stat{padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(63,169,201,.06)}
+  .stat b{display:block; font-size:17px; font-family:ui-monospace,monospace; color:#dff6ff}
+  .stat span{font-size:11.5px; color:var(--dim)}
+  .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .btn{cursor:pointer; font-family:inherit; font-size:14.5px; font-weight:700; padding:10px 18px; border-radius:10px;
+       border:1px solid #1d7d95; color:#04161b; background:linear-gradient(180deg,#8ee2f6,#3fa9c9)}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); font-weight:500; font-size:13px; padding:8px 13px}
+  .note{margin-top:12px; font-size:13px; color:var(--dim); line-height:1.9}
+
+  section.about{margin-top:30px}
+  section.about h2{font-size:17px; color:var(--water); margin:0 0 10px}
+  section.about p{color:var(--dim); line-height:1.95; font-size:14.5px; margin:0 0 10px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px}
+  .card{padding:15px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.025)}
+  .card b{display:block; margin-bottom:6px; font-size:14px}
+  .card span{color:var(--dim); font-size:13px; line-height:1.85}
+
+  footer.site{
+    border-top:1px solid var(--line); padding:22px clamp(14px,4vw,42px);
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+    color:var(--dim); font-size:13px;
+  }
+  footer.site .links{display:flex; gap:14px; flex-wrap:wrap}
+  .toast{position:fixed; inset-inline:0; bottom:20px; margin:auto; width:max-content; max-width:90vw;
+    padding:10px 18px; border-radius:999px; font-size:14px; z-index:60; pointer-events:none;
+    background:rgba(4,20,27,.96); border:1px solid var(--line); color:var(--ink);
+    opacity:0; transform:translateY(10px); transition:.25s}
+  .toast.on{opacity:1; transform:none}
+  @media (max-width:560px){ .brand .txt{display:none} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <div class="seal">AK</div>
+    <span class="txt">Eng Amer Karim · AK125</span>
+    <span style="color:var(--water); font-weight:700">طفو</span>
+  </div>
+  <nav class="top">
+    <a href="#lab">المختبر</a>
+    <a href="#result">النتيجة</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</header>
+
+<div class="scene-wrap">
+  <canvas id="scene" aria-label="مشهد: حوض ميّة في معمل، وقطعة خشب عايمة عليه، ونور من فوق"></canvas>
+  <div class="scene-cap">
+    <span>حوض في المعمل — القطعة اللي أخف من الميّة بتعوم، والتقيلة بتنزل</span>
+    <span id="clock">—</span>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>طفو</h1>
+    <p>اختار المادة وحجمها والسائل، والصفحة تحسب الكتلة والحجم المغمور وقوة الطفو بقوانين حقيقية — وتقولك القطعة هتعوم ولا تغرق، وقد إيه منها هيبقى تحت السطح.</p>
+  </div>
+
+  <div class="cols" id="lab">
+    <section class="panel">
+      <h2>1) المادة</h2>
+      <div class="row" id="materials"></div>
+
+      <h2 style="margin-top:16px">2) السائل</h2>
+      <div class="row" id="liquids"></div>
+
+      <div class="lbl">حجم القطعة: <span class="val" id="volVal">1.0 لتر</span></div>
+      <input type="range" id="volume" min="0.1" max="5" step="0.1" value="1">
+
+      <div class="actions">
+        <button class="btn" id="calc">احسب</button>
+        <button class="btn ghost" id="random">تجربة عشوائية</button>
+        <button class="btn ghost" id="sound" aria-pressed="true">الصوت: مفتوح</button>
+      </div>
+      <div class="note" id="formula">الكثافة = الكتلة ÷ الحجم · الطفو بيقارن كثافة الجسم بكثافة السائل.</div>
+    </section>
+
+    <section class="stage" id="result">
+      <canvas id="tank" width="620" height="520" aria-label="حوض السائل والقطعة"></canvas>
+      <div class="verdict" id="verdict">—</div>
+      <div class="stats">
+        <div class="stat"><b id="s-mass">—</b><span>الكتلة (كجم)</span></div>
+        <div class="stat"><b id="s-dens">—</b><span>كثافة الجسم (كجم/م³)</span></div>
+        <div class="stat"><b id="s-sub">—</b><span>الجزء المغمور</span></div>
+        <div class="stat"><b id="s-force">—</b><span>قوة الطفو (نيوتن)</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="copy">انسخ النتيجة</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="about" id="about">
+    <h2>عن طفو</h2>
+    <p>طفو مختبر صغير لمبدأ أرخميدس: الجسم بيعوم لو كثافته أقل من كثافة السائل، ولو أعلى بيتغرق. نسبة الجزء المغمور بتتحدد بنسبة الكثافتين (كثافة الجسم ÷ كثافة السائل)، وقوة الطفو = وزن السائل المزاح = كثافة السائل × الحجم المغمور × عجلة الجاذبية. الأرقام كلها بوحدات SI: كجم/م³ للحجم، والنيوتن للقوة.</p>
+    <div class="grid3">
+      <div class="card"><b>أرقام حقيقية</b><span>كثافات مواد وسوائل معروفة، مش تقديرات.</span></div>
+      <div class="card"><b>الحجم بيتغير</b><span>حرّك الحجم وشوف الكتلة والطفو بيتغيروا مع بعض.</span></div>
+      <div class="card"><b>الجزء المغمور</b><span>مش بس هيعوم ولا لأ — نسبة اللي تحت السطح بالظبط.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div>Eng Amer Karim · AK125</div>
+  <div class="links">
+    <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    <a href="https://github.com/amerkarim114-hab" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/amer_karim181/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var G = 9.81;
+  var MATERIALS = [
+    { name:"فلين",     rho:240,  hex:"#d8b98a" },
+    { name:"خشب",      rho:600,  hex:"#9a6a3c" },
+    { name:"ثلج",      rho:917,  hex:"#cfe9f2" },
+    { name:"بلاستيك",  rho:950,  hex:"#e0e4ea" },
+    { name:"زجاج",     rho:2500, hex:"#8fd2c8" },
+    { name:"ألومنيوم", rho:2700, hex:"#b9c4cc" },
+    { name:"حديد",     rho:7870, hex:"#6e7a82" }
+  ];
+  var LIQUIDS = [
+    { name:"ماء",       rho:1000, hex:"#3fa9c9" },
+    { name:"زيت",       rho:920,  hex:"#c8b45a" },
+    { name:"ماء مالح",  rho:1025, hex:"#2f8fb0" },
+    { name:"جلسرين",    rho:1260, hex:"#9fb6c2" }
+  ];
+
+  var state = { mat:1, liq:0, volume:1 };
+  var soundOn = true;
+
+  var elMat = document.getElementById("materials");
+  var elLiq = document.getElementById("liquids");
+  var elVol = document.getElementById("volume");
+  var elVolVal = document.getElementById("volVal");
+  var elVerdict = document.getElementById("verdict");
+  var elToast = document.getElementById("toast");
+  var tk = document.getElementById("tank");
+  var tctx = tk.getContext("2d");
+  var last = null;
+
+  function toast(t){
+    elToast.textContent = t;
+    elToast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ elToast.classList.remove("on"); }, 1600);
+  }
+  var actx = null;
+  function beep(f, d){
+    if (!soundOn) return;
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.value = f || 480;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.3));
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + (d || 0.32));
+    }catch(e){}
+  }
+
+  function compute(){
+    var m = MATERIALS[state.mat], l = LIQUIDS[state.liq];
+    var volM3 = state.volume / 1000;          /* liters -> m3 */
+    var mass = m.rho * volM3;                 /* kg */
+    var floats = m.rho < l.rho;
+    var subFrac = floats ? (m.rho / l.rho) : 1;
+    var subVol = volM3 * subFrac;
+    var force = l.rho * subVol * G;
+    var weight = mass * G;
+    return {
+      material: m.name, liquid: l.name, rhoObj: m.rho, rhoLiq: l.rho,
+      volumeL: state.volume, volM3: volM3, mass: mass,
+      floats: floats, subFrac: subFrac, subVol: subVol,
+      force: force, weight: weight, hex: m.hex, liqHex: l.hex
+    };
+  }
+
+  function render(){
+    var r = compute();
+    last = r;
+
+    elVerdict.textContent = r.floats
+      ? ("هتعوم — " + Math.round(r.subFrac * 100) + "% منها تحت السطح")
+      : "هتغرق — كثافتها أعلى من السائل";
+    elVerdict.className = "verdict " + (r.floats ? "float" : "sink");
+
+    document.getElementById("s-mass").textContent = r.mass.toFixed(2);
+    document.getElementById("s-dens").textContent = r.rhoObj;
+    document.getElementById("s-sub").textContent = r.floats ? (Math.round(r.subFrac * 100) + "%") : "100%";
+    document.getElementById("s-force").textContent = r.force.toFixed(1);
+
+    document.getElementById("formula").textContent =
+      "الكتلة = " + r.rhoObj + " × " + r.volM3.toFixed(4) + " = " + r.mass.toFixed(2) + " كجم · " +
+      "قوة الطفو = " + r.rhoLiq + " × " + r.subVol.toFixed(4) + " × 9.81 = " + r.force.toFixed(1) + " نيوتن · " +
+      "الوزن = " + r.weight.toFixed(1) + " نيوتن.";
+
+    drawTank(r);
+  }
+
+  function drawTank(r){
+    var W = tk.width, H = tk.height;
+    tctx.clearRect(0, 0, W, H);
+
+    var bg = tctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#071a22"); bg.addColorStop(1, "#041016");
+    tctx.fillStyle = bg; tctx.fillRect(0, 0, W, H);
+
+    /* tank */
+    var tx = W*0.12, ty = H*0.10, tw = W*0.76, th = H*0.78;
+    var surfaceY = ty + th*0.34;
+
+    /* water */
+    var water = tctx.createLinearGradient(0, surfaceY, 0, ty + th);
+    water.addColorStop(0, hexA(r.liqHex, 0.55));
+    water.addColorStop(1, hexA(r.liqHex, 0.85));
+    tctx.fillStyle = water;
+    tctx.fillRect(tx, surfaceY, tw, (ty + th) - surfaceY);
+
+    /* surface line */
+    tctx.strokeStyle = "rgba(255,255,255,0.35)"; tctx.lineWidth = 2;
+    tctx.beginPath();
+    for (var x = 0; x <= tw; x += 6){
+      var y = surfaceY + Math.sin(x*0.03 + Date.now()/700) * 2.2;
+      x === 0 ? tctx.moveTo(tx + x, y) : tctx.lineTo(tx + x, y);
+    }
+    tctx.stroke();
+
+    /* glass */
+    tctx.strokeStyle = "rgba(200,240,250,0.30)"; tctx.lineWidth = 3;
+    tctx.strokeRect(tx, ty, tw, th);
+
+    /* object */
+    var size = Math.min(tw*0.42, 40 + r.volumeL * 26);
+    var cx = tx + tw/2;
+    var objH = size;
+    var objW = size * 1.15;
+    var bottom;
+    if (r.floats){
+      var above = objH * (1 - r.subFrac);
+      bottom = surfaceY + objH * r.subFrac;
+      var objTop = surfaceY - above;
+      roundRect(cx - objW/2, objTop, objW, objH, 8, r.hex);
+    } else {
+      bottom = ty + th - 10;
+      roundRect(cx - objW/2, bottom - objH, objW, objH, 8, r.hex);
+    }
+
+    /* bubbles */
+    var t = Date.now()/1000;
+    for (var b = 0; b < 14; b++){
+      var bx = tx + tw*0.1 + ((b*97 + t*12) % (tw*0.8));
+      var by = ty + th - ((b*53 + t*26) % (th*0.6));
+      if (by < surfaceY) continue;
+      tctx.beginPath();
+      tctx.arc(bx, by, 1.6, 0, Math.PI*2);
+      tctx.fillStyle = "rgba(220,250,255,0.22)"; tctx.fill();
+    }
+
+    /* labels */
+    tctx.direction = "rtl";
+    tctx.textAlign = "center";
+    tctx.fillStyle = "rgba(234,244,247,0.75)";
+    tctx.font = "600 18px 'Segoe UI', Tahoma, sans-serif";
+    tctx.fillText(r.material + " في " + r.liquid, W/2, ty - 14);
+    tctx.font = "500 14px 'Segoe UI', Tahoma, sans-serif";
+    tctx.fillStyle = "rgba(234,244,247,0.45)";
+    tctx.fillText("Eng Amer Karim · AK125", W/2, H - 8);
+  }
+
+  function roundRect(x, y, w, h, rad, fill){
+    tctx.beginPath();
+    if (tctx.roundRect){ tctx.roundRect(x, y, w, h, rad); }
+    else {
+      tctx.moveTo(x+rad, y);
+      tctx.lineTo(x+w-rad, y); tctx.quadraticCurveTo(x+w, y, x+w, y+rad);
+      tctx.lineTo(x+w, y+h-rad); tctx.quadraticCurveTo(x+w, y+h, x+w-rad, y+h);
+      tctx.lineTo(x+rad, y+h); tctx.quadraticCurveTo(x, y+h, x, y+h-rad);
+      tctx.lineTo(x, y+rad); tctx.quadraticCurveTo(x, y, x+rad, y);
+    }
+    tctx.closePath();
+    tctx.fillStyle = fill; tctx.fill();
+    tctx.strokeStyle = "rgba(0,0,0,0.35)"; tctx.lineWidth = 2; tctx.stroke();
+  }
+  function hexA(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+  }
+
+  function chipRow(el, items, getter, setter){
+    items.forEach(function(it, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = it.name;
+      b.setAttribute("aria-pressed", String(getter() === i));
+      b.addEventListener("click", function(){
+        setter(i);
+        Array.prototype.forEach.call(el.children, function(c, j){
+          c.setAttribute("aria-pressed", String(j === i));
+        });
+        beep(520); render();
+      });
+      el.appendChild(b);
+    });
+  }
+  chipRow(elMat, MATERIALS, function(){ return state.mat; }, function(i){ state.mat = i; });
+  chipRow(elLiq, LIQUIDS, function(){ return state.liq; }, function(i){ state.liq = i; });
+
+  elVol.addEventListener("input", function(){
+    state.volume = Number(this.value);
+    elVolVal.textContent = state.volume.toFixed(1) + " لتر";
+    render();
+  });
+
+  document.getElementById("calc").addEventListener("click", function(){
+    render(); beep(640); toast("اتحسب");
+  });
+  document.getElementById("random").addEventListener("click", function(){
+    state.mat = Math.floor(Math.random()*MATERIALS.length);
+    state.liq = Math.floor(Math.random()*LIQUIDS.length);
+    state.volume = Math.round((0.2 + Math.random()*4.5) * 10) / 10;
+    elVol.value = String(state.volume);
+    elVolVal.textContent = state.volume.toFixed(1) + " لتر";
+    Array.prototype.forEach.call(elMat.children, function(c, j){ c.setAttribute("aria-pressed", String(j === state.mat)); });
+    Array.prototype.forEach.call(elLiq.children, function(c, j){ c.setAttribute("aria-pressed", String(j === state.liq)); });
+    render(); beep(700); toast("تجربة جديدة");
+  });
+  document.getElementById("copy").addEventListener("click", function(){
+    var r = last || compute();
+    var txt = "طفو — Eng Amer Karim · AK125\n\n" +
+      "المادة: " + r.material + " (كثافة " + r.rhoObj + " كجم/م³)\n" +
+      "السائل: " + r.liquid + " (كثافة " + r.rhoLiq + " كجم/م³)\n" +
+      "الحجم: " + r.volumeL.toFixed(1) + " لتر\n" +
+      "الكتلة: " + r.mass.toFixed(2) + " كجم\n" +
+      "النتيجة: " + (r.floats ? ("تعوم — " + Math.round(r.subFrac*100) + "% مغمور") : "تغرق") + "\n" +
+      "قوة الطفو: " + r.force.toFixed(1) + " نيوتن · الوزن: " + r.weight.toFixed(1) + " نيوتن";
+    function ok(){ toast("النتيجة اتنسخت"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fb(txt, ok); });
+    } else fb(txt, ok);
+  });
+  function fb(txt, ok){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ toast("مش قادر ينسخ من المتصفح ده"); }
+    document.body.removeChild(ta);
+  }
+  var sBtn = document.getElementById("sound");
+  sBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    sBtn.textContent = "الصوت: " + (soundOn ? "مفتوح" : "مقفول");
+    sBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) beep(720, 0.12);
+  });
+
+  function tick(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- scene ---------- */
+  var cv = document.getElementById("scene");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var raf = 0, t0 = performance.now();
+
+  function size(){
+    var r = cv.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width));
+    H = Math.max(150, Math.round(r.height));
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+
+  function draw(now){
+    var t = (now - t0)/1000;
+    ctx.clearRect(0,0,W,H);
+
+    var wall = ctx.createLinearGradient(0,0,0,H);
+    wall.addColorStop(0,"#0a2029"); wall.addColorStop(1,"#061318");
+    ctx.fillStyle = wall; ctx.fillRect(0,0,W,H);
+
+    /* window light */
+    var gl = ctx.createRadialGradient(W*0.2,H*0.1,10,W*0.2,H*0.1,W*0.55);
+    gl.addColorStop(0,"rgba(150,220,240,0.22)"); gl.addColorStop(1,"rgba(150,220,240,0)");
+    ctx.fillStyle = gl; ctx.fillRect(0,0,W,H);
+
+    /* bench */
+    var by = H*0.82;
+    ctx.fillStyle = "#123038"; ctx.fillRect(0, by, W, H-by);
+    ctx.fillStyle = "rgba(160,240,250,0.10)"; ctx.fillRect(0, by, W, 2);
+
+    /* tank on the bench */
+    var tx = W*0.30, tw = Math.min(W*0.34, 210), ty = H*0.18, th = by - ty - 4;
+    var surfaceY = ty + th*0.42;
+    var wg = ctx.createLinearGradient(0, surfaceY, 0, ty+th);
+    wg.addColorStop(0,"rgba(63,169,201,0.55)"); wg.addColorStop(1,"rgba(28,110,140,0.85)");
+    ctx.fillStyle = wg; ctx.fillRect(tx, surfaceY, tw, (ty+th)-surfaceY);
+    ctx.strokeStyle = "rgba(200,240,250,0.28)"; ctx.lineWidth = 2;
+    ctx.strokeRect(tx, ty, tw, th);
+
+    /* floating block bobbing */
+    var bob = Math.sin(t*1.1)*2.5;
+    var bw = tw*0.42, bh = tw*0.22;
+    var bx = tx + tw/2 - bw/2;
+    var byy = surfaceY - bh*0.35 + bob;
+    ctx.fillStyle = "#9a6a3c";
+    ctx.fillRect(bx, byy, bw, bh);
+    ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.lineWidth = 1.5; ctx.strokeRect(bx, byy, bw, bh);
+
+    /* ripples */
+    ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 1.4;
+    for (var k = 0; k < 3; k++){
+      var rr = ((t*22 + k*30) % 90);
+      ctx.beginPath();
+      ctx.ellipse(tx + tw/2, surfaceY, rr, rr*0.22, 0, 0, Math.PI*2);
+      ctx.globalAlpha = Math.max(0, 0.35 - rr/260);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    /* measuring cylinder beside */
+    var cx2 = W*0.72, cw = Math.min(W*0.07, 34), ch = H*0.34;
+    ctx.fillStyle = "rgba(190,235,245,0.10)";
+    ctx.fillRect(cx2, by - ch, cw, ch);
+    ctx.fillStyle = "rgba(63,169,201,0.65)";
+    ctx.fillRect(cx2 + 2, by - ch*0.55, cw - 4, ch*0.55 - 2);
+    ctx.strokeStyle = "rgba(200,240,250,0.30)"; ctx.lineWidth = 1.5;
+    ctx.strokeRect(cx2, by - ch, cw, ch);
+
+    /* dust */
+    for (var d = 0; d < 16; d++){
+      var px = (d*137 + t*9) % W;
+      var py = H*0.1 + ((d*59) % Math.max(30, H*0.6));
+      ctx.beginPath(); ctx.arc(px, py, 1.1, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(200,240,250," + (0.05 + 0.12*Math.abs(Math.sin(t + d))).toFixed(2) + ")";
+      ctx.fill();
+    }
+
+    /* vignette */
+    var vig = ctx.createRadialGradient(W/2,H*0.5,H*0.25,W/2,H*0.5,H*1.0);
+    vig.addColorStop(0,"rgba(0,0,0,0)"); vig.addColorStop(1,"rgba(0,0,0,0.5)");
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", function(){
+    cancelAnimationFrame(raf); size(); raf = requestAnimationFrame(draw);
+  });
+  size(); raf = requestAnimationFrame(draw);
+
+  /* tank redraw loop (keeps bubbles + surface alive) */
+  setInterval(function(){ if (last) drawTank(last); }, 220);
+
+  /* test hook */
+  window.__tufu = {
+    state: state,
+    materials: MATERIALS.map(function(m){ return m.name; }),
+    liquids: LIQUIDS.map(function(l){ return l.name; }),
+    set: function(matIdx, liqIdx, volume){
+      if (typeof matIdx === "number") state.mat = matIdx;
+      if (typeof liqIdx === "number") state.liq = liqIdx;
+      if (typeof volume === "number"){ state.volume = volume; elVol.value = String(volume); elVolVal.textContent = volume.toFixed(1) + " لتر"; }
+      render();
+      var r = last;
+      return {
+        material: r.material, liquid: r.liquid, mass: Number(r.mass.toFixed(3)),
+        floats: r.floats, subPct: Math.round(r.subFrac*100),
+        force: Number(r.force.toFixed(2)), weight: Number(r.weight.toFixed(2))
+      };
+    },
+    compute: compute
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
